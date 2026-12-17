@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="2a994bdb-b25e-4ab0-b24a-cd3c53dec72e" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6
+}</component>
+  <component name="ProjectId" id="32l0adOoXtkbEK6KgfWW7HRSjTk" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.4fun.executor": "Run",
+    "Python.Exponential_case.executor": "Run",
+    "Python.Final.executor": "Run",
+    "Python.Greens_Functions.executor": "Run",
+    "Python.Holgate_cases.executor": "Run",
+    "Python.Incase.executor": "Run",
+    "Python.Lab 5 check.executor": "Run",
+    "Python.Olfactory_path.executor": "Run",
+    "Python.PHYS295 LAB 4(b).executor": "Run",
+    "Python.PHYS295 LAB 5.executor": "Run",
+    "Python.PHYS295_LAB1.executor": "Run",
+    "Python.PHYS295_LAB1_BYHAND_CLASSWIDE_PT2.executor": "Run",
+    "Python.PHYS295_LAB1_built_in_functions_part2.executor": "Run",
+    "Python.PHYS295_LAB2.executor": "Run",
+    "Python.PHYS295_LAB3.executor": "Run",
+    "Python.PHYS295_LAB4(a).executor": "Run",
+    "Python.PHYS295_LAB_1_BYHAND_FUNCTIONS_PART2.executor": "Run",
+    "Python.PHYS_295_BUILTIN_CLASS_DATA.executor": "Run",
+    "Python.Penis.executor": "Run",
+    "Python.alpha_to_inf.executor": "Run",
+    "Python.blessthanhalf.executor": "Run",
+    "Python.initial.executor": "Run",
+    "Python.lab 4(a).executor": "Run",
+    "Python.lab 5 part 3.executor": "Run",
+    "Python.lab 5 part 4.executor": "Run",
+    "Python.scratch.executor": "Run",
+    "Python.scratch_1.executor": "Run",
+    "Python.scratch_10.executor": "Run",
+    "Python.scratch_11.executor": "Run",
+    "Python.scratch_13.executor": "Run",
+    "Python.scratch_14.executor": "Run",
+    "Python.scratch_2.executor": "Run",
+    "Python.scratch_4.executor": "Run",
+    "Python.scratch_8.executor": "Run",
+    "Python.scratch_9.executor": "Run",
+    "Python.script.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "C:/Users/ebandzshiesty/AppData/Roaming/JetBrains/PyCharm2025.2/scratches/Green's Functions",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
+  },
+  "keyToStringList": {
+    "com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File": [
+      "Python"
+    ]
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\ebandzshiesty\AppData\Roaming\JetBrains\PyCharm2025.2\scratches\Green's Functions" />
+      <recent name="C:\Users\ebandzshiesty\PyCharmMiscProject\MATH 371 PROJECT" />
+      <recent name="C:\Users\ebandzshiesty\PyCharmMiscProject" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\ebandzshiesty\PyCharmMiscProject\PHYS 295 Stuff" />
+      <recent name="C:\Users\ebandzshiesty\AppData\Roaming\JetBrains\PyCharm2025.2\scratches\Green's Functions" />
+      <recent name="C:\Users\ebandzshiesty\PyCharmMiscProject\MATH 371 PROJECT" />
+      <recent name="C:\Users\ebandzshiesty\PyCharmMiscProject\PHYS 295 Lab 1 " />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="Greens_Functions" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="PyCharmMiscProject" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="SCRIPT_NAME" value="C:\Users\ebandzshiesty\AppData\Roaming\JetBrains\PyCharm2025.2\scratches\Green's Functions\Greens_Functions.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python.Greens_Functions" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-ce6832f46686-7b97d883f26b-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-252.25557.178" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="2a994bdb-b25e-4ab0-b24a-cd3c53dec72e" name="Changes" comment="" />
+      <created>1757979916226</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1757979916226</updated>
+      <workItem from="1757979965483" duration="288000" />
+      <workItem from="1758124892383" duration="5592000" />
+      <workItem from="1758675614689" duration="5204000" />
+      <workItem from="1759953578015" duration="16149000" />
+      <workItem from="1761617830378" duration="6000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/PHYS 295 Stuff/PHYS295 LAB 4(b).py</url>
+          <line>30</line>
+          <option name="timeStamp" value="3" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/PyCharmMiscProject$PHYS295_LAB3.coverage" NAME="PHYS295_LAB3 Coverage Results" MODIFIED="1760043457055" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/PyCharmMiscProject$script.coverage" NAME="script Coverage Results" MODIFIED="1757979990810" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/PyCharmMiscProject$PHYS295_LAB1.coverage" NAME="PHYS295_LAB1 Coverage Results" MODIFIED="1758680205752" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/PyCharmMiscProject$Penis.coverage" NAME="Penis Coverage Results" MODIFIED="1757980247346" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/PyCharmMiscProject$PHYS295_LAB2.coverage" NAME="PHYS295_LAB2 Coverage Results" MODIFIED="1760045723555" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+  </component>
+</project>
