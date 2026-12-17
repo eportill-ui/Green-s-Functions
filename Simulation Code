@@ -1,0 +1,262 @@
+"""
+This code is meant for understanding the behavior of Green's functions.
+For the purpose of this demonstration, we will simply encode Green's function in python, hold certain parameters fixed, and vary one parameter.
+The end goal is to be able to create code that build's Green's functions for us, and then we can generalize further
+Date: January 30, 2026
+Author: Edwin Portillo
+"""
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib.animation as animation
+from docutils.nodes import figure
+def main():
+    plt.close("all")
+    #  these are the parameters we focus on and can change later or as we go
+    # for our purposes currently, we will let lamda = 0 then take lamda into account further on
+
+    alpha_test = 1.0 #since we now have sweeps for 0<alpha<2, we can use this as a test value to make sure that our Green's function satisfies the necessary conditions
+
+    b = 1.0
+
+    d = 1.0
+
+    L = 1.0
+
+    r = 1.0
+
+    # lamda = RETURN FOR LATER
+
+    # this function computes or w (omega) based on previous parameters excluding lamda
+    def compute_w(r, alpha, d):
+        s = (r-(alpha)**2/(4*d))/d
+        if s<= 1e-12:
+            return None # this is the case that we are not dealing with oscillatory motion
+        return np.sqrt(s)
+
+    # this function simply computes k, I kept k and w as is for simplicity sakes as algebraic manipulation only makes it an uglier expression
+    def compute_k(w, alpha, b, d, L):
+        c = (alpha*(1-2*b))/(2*d)
+        numerator = w*np.sin(w*L)+c*np.cos(w*L)
+        denominator = w*np.cos(w*L) - c*np.sin(w*L)
+        if abs(denominator) < 1e-10:
+            raise ValueError("Denominator cannot be 0, nearing singularity")
+        return numerator/denominator
+
+
+    # the next bit is actually building Green's function
+    def constructing_greens(alpha, b, d, L, r):
+        w = compute_w(r, alpha, d)
+        if w is None:
+            raise ValueError("Not oscillatory, consider different values of the parameter such that w > 0")
+        k = compute_k(w, alpha, b, d, L)
+
+    # This simply defines what Y_1 is which will be used later in our main Green's function
+
+        def Y_1(x):
+            return np.cos(w * x) + (alpha/(2.0*d*w)) * np.sin(w * x)
+
+    # This defines Y_2 which will also be used later
+
+        def Y_2(x):
+            return np.cos(w * x) + k * np.sin(w * x)
+
+    # This is our A_L, our left point which was done by hand and now just implemented into python
+
+        def A_L(y):
+            left = d*k*w - alpha/(2.0)
+            if abs(left) < 1e-12:
+                raise ValueError("near singularity")
+            return (np.cos(w * y) + k * np.sin(w * y)) / left
+
+    # This is our right point which was also done by hand
+        def B_R(y):
+            right = d*k*w - alpha/(2.0)
+            if abs(right) < 1e-12:
+                raise ValueError("near singularity")
+            return (np.cos(w * y) + (alpha/(2*d*w)) * np.sin(w * y)) / right
+
+    # This is our main function, the Green's function.
+        def Greens(X,Y):
+            X = np.array(X)
+            Y = np.array(Y)
+            return np.where(X<Y, A_L(Y)*Y_1(X), B_R(Y)*Y_2(X))
+        return Greens, w, k
+
+
+
+    # Our next step is to check for any errors in our jump step, continuity step and satisfying the boundary conditions. RETURN TO IMPLEMENT THE BOUNDARY CONDITION PORTION
+    def check(Greens, y, d, L, eps = None): # This is for generalized L, not just the case of L = 1, thus we take it as a parameter
+     # this is simply a continuity check
+        if eps is None:
+            eps = 1e-6*L
+        G_L = Greens(y - eps, y)
+        G_R = Greens(y + eps, y)
+        continuity_error = abs(G_R - G_L)
+
+    # This is a jump check
+        dG_right = (Greens(y + 2 * eps, y) - Greens(y + eps, y)) / (eps) # G_x(y+,y)
+        dG_left = (Greens(y - eps, y) - (Greens(y - 2 * eps, y))) / (eps) # G_x(y-,y)
+
+        jump = dG_right - dG_left # G_x(y+,y) - G_x(y-,y). If 1/d = 1, this should approximately be = 1
+        return continuity_error, jump
+
+
+    Greens, w, k = constructing_greens(alpha_test, b, d, L, r)
+
+
+    y0 = (0.10*L)  # this is a test point, we can change as wanted, and it is bounded from 0<y<1 otherwise nothing appears.
+    continuity_error, jump = check(Greens, y0, d, L)
+    print(continuity_error) # this is simply to ensure we are within reason
+    print("jump;", jump)
+    print("d*jump;", d*jump)
+    gap = 1e-4
+    x_left  = np.linspace(1e-6, y0-gap, 800) # This shows us the left portion of Green's function
+    x_right = np.linspace(y0+gap, L-1e-6, 800) # this shows us the right portion of Green's function
+
+
+    def Heat_map(Greens, L, n = 400):
+        xs = np.linspace(1e-6, L-1e-6,n) # This starts from 1e-6 and has n = 400 number of steps till it gets to L-1e-6
+        ys = np.linspace(1e-6, L-1e-6,n) #the purpose of this is to ensure our heat map is nice and smooth looking, otherwise it looks very blocky and jumps
+        X,Y = np.meshgrid(xs, ys, indexing='ij') # Simply matrix style indexing as we are creating a 2D heat map with i rows and j columns
+        Green_matrix = Greens(X, Y)
+
+        fig, ax = plt.subplots()
+        im = ax.imshow(Green_matrix, origin = 'lower', extent = [0, L, 0, L], aspect='auto')
+        fig.colorbar(im, ax=ax, label = "G(x,y)")
+        ax.set_xlabel('y')
+        ax.set_ylabel('x')
+        ax.set_title('Heatmap of G(x,y)')
+
+        return fig
+
+    Heat_map(Greens, L)
+
+# This is to be able to check the maximum value the Green's function takes depending on Alpha
+    def kernel_size_func(Greens, L, n = 200):
+        xs = np.linspace(1e-6, L - 1e-6, n)
+        ys = np.linspace(1e-6, L - 1e-6, n)
+        X,Y = np.meshgrid(xs, ys, indexing='ij')
+        Matrix = Greens(X, Y)
+        return np.nanmax(np.abs(Matrix))
+
+    kernel_size_value = kernel_size_func(Greens, L)
+    print(f"kernel_size_value = {kernel_size_value}")
+
+    alphas = np.linspace(0.05, 1.95, 60)  # for r=d=1, oscillatory means alpha<2, but this will change
+    sizes = []
+    for a in alphas:
+        try:
+            G, w, k = constructing_greens(a, b, d, L, r)
+            sizes.append(kernel_size_func(G, L, n=120))
+        except:
+            sizes.append(np.nan)
+
+    plt.figure()
+    plt.plot(alphas, sizes)
+    plt.xlabel("alpha")
+    plt.ylabel("max |G(x,y)| on grid")
+    plt.title("Kernel size vs alpha")
+    plt.grid(True)
+
+
+    def slice_and_max(alpha_vals, y0, b, d, L, r, ngrid=800):
+        x = np.linspace(1e-6, L-1e-6, ngrid)
+        max_abs_list = []
+        curves = []
+
+        for a in alpha_vals:
+            try:
+                Greens, w, k = constructing_greens(a, b, d, L, r) # the next bit is to see the size of the kernel, since our Green's function changes in size and curve, we want to measure... RETURN to fill in
+                values = np.array([Greens(xi, y0) for xi in x])
+                kernel_size = np.max(np.abs(values))
+                max_abs_list.append(kernel_size)
+            except ValueError:
+                max_abs_list.append(np.nan)
+                curves.append(None)
+                continue
+        return x, np.array(max_abs_list)
+
+
+
+    G_left  = np.array([Greens(x, y0) for x in x_left])
+    G_right = np.array([Greens(x, y0) for x in x_right])
+
+
+    alpha_vals = np.linspace(0.0, 1.9, 40)   # for r=d=1, oscillatory requires alpha < 2
+    x, max_abs = slice_and_max(alpha_vals, y0, b, d, L, r)
+
+
+    def Heat_map_animated_alpha(alpha_vals, b, d, L, r, n = 200, interval=120 ): #This is to get a better visualization of what actually occurs when we vary alpha between 0<alpha<2
+        xs = np.linspace(1e-6, L-1e-6, n)
+        ys = np.linspace(1e-6, L-1e-6, n)
+        X,Y = np.meshgrid(xs, ys, indexing='ij')
+        fig, ax = plt.subplots()
+        im = ax.imshow(np.zeros((n,n)), origin = 'lower', extent=[0, L, 0, L], aspect = 'auto')
+
+        cbar = plt.colorbar(im, ax=ax)
+        cbar.set_label("G(x,y)")
+
+        ax.set_xlabel("y")
+        ax.set_ylabel("x")
+        title = ax.set_title("")
+        ax.plot([0, L], [0, L], 'r--', linewidth=1)
+
+        def update(frame):
+            alpha = alpha_vals[frame]
+            try:
+                Greens, w, k = constructing_greens(alpha, b, d, L, r)
+                Green_matrix = Greens(X,Y)
+                finite = np.isfinite(Green_matrix)
+
+                if np.any(finite):
+                    vmin = np.nanpercentile(Green_matrix[finite], 2)
+                    vmax = np.nanpercentile(Green_matrix[finite], 98)
+                    im.set_clim(vmin, vmax)
+
+                im.set_data(Green_matrix)
+                title.set_text(f"Green's function heatmap, alpha ={alpha:.3f}")
+
+            except Exception:
+                im.set_data(np.nan * np.zeros((n,n)))
+                title.set_text(f"alpha = {alpha:.3f} (invalid)")
+            return (im, title)
+        ani = animation.FuncAnimation(fig, update, frames=len(alpha_vals), interval=interval, blit=False)
+
+        return ani
+
+    alpha_vals = np.linspace(0.05, 1.95, 200)
+    ani = Heat_map_animated_alpha(alpha_vals, b, d, L, r, n=200, interval=120)
+
+
+    fig, ax = plt.subplots()
+
+    alpha_show = [0.0, 0.5, 1.0, 1.5, 1.9]
+    xgrid = np.linspace(1e-6, L - 1e-6, 800)
+
+    for a in alpha_show:
+        try:
+            G, w, k = constructing_greens(a, b, d, L, r)
+            vals = G(xgrid, y0)
+            ax.plot(xgrid, vals, label=f"alpha={a:.2f}")
+        except ValueError:
+            continue
+
+    plt.figure()
+    plt.plot(x_left, G_left, label="x < y0")
+    plt.plot(x_right, G_right, label="x > y0")
+    plt.axvline(y0, linestyle="--", linewidth=1, label="x=y0")
+    plt.xlabel("x")
+    plt.ylabel("G(x, y0)")
+    plt.title(f"Green's function slice at y0={y0:.3f}")
+    plt.legend()
+
+    ax.axvline(y0, linestyle="--", linewidth=1, label="x = y₀")
+    ax.set_xlabel("x")
+    ax.set_ylabel("G(x, y₀)")
+    ax.set_title(f"Green's function slices at y₀ = {y0:.3f}")
+    ax.legend()
+    plt.show()
+
+
+if __name__ == '__main__':
+    main()
